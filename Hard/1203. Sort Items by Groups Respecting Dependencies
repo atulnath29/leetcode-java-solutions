@@ -1,0 +1,62 @@
+class Solution {
+    public int[] sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {
+        int[] numberIndegree = new int[n];
+        List<Integer>[] releaseList = new ArrayList[n];
+        HashMap<Integer, List<Integer>> groupNumberList = new HashMap<>();
+        int emptyGroupIndex = m+1;
+        for (int i = 0; i < n; i++) {
+            releaseList[i] = new ArrayList<>();
+            if (group[i] == -1) group[i] = emptyGroupIndex++;
+            if (!groupNumberList.containsKey(group[i])){
+                groupNumberList.put(group[i], new ArrayList<>());
+            }
+            groupNumberList.get(group[i]).add(i);
+        }
+        int[] groupIndegree = new int[emptyGroupIndex+1];
+        for (int i = 0; i < beforeItems.size(); i++){
+            for (int before : beforeItems.get(i)){
+                releaseList[before].add(i);
+                numberIndegree[i]++;
+                if (group[before] != group[i]) groupIndegree[group[i]]++;
+            }
+        }
+        List<Integer> res = new ArrayList<>();
+        Queue<Integer> groupQueue = new LinkedList<>();
+        for (int i = 0; i < groupIndegree.length; i++){
+            if (groupIndegree[i] == 0){
+                groupQueue.offer(i);
+            }
+        }
+        while (!groupQueue.isEmpty()){
+            int groupNumber = groupQueue.poll();
+            Queue<Integer> itemQueue = new LinkedList<>();
+            for (int item : groupNumberList.getOrDefault(groupNumber, new ArrayList<>())){
+                if (numberIndegree[item] == 0){
+                    itemQueue.offer(item);
+                }
+            }
+            while (!itemQueue.isEmpty()){
+                int item = itemQueue.poll();
+                res.add(item);
+                for (int release : releaseList[item]){
+                    numberIndegree[release]--;
+                    if (group[item] != group[release]){ //inter-group connection
+                        groupIndegree[group[release]]--;
+                        if (groupIndegree[group[release]] == 0) groupQueue.offer(group[release]);
+                    }
+                    else{ //same group
+                        if (numberIndegree[release] == 0) itemQueue.offer(release);
+                    }
+                }
+            }            
+        }
+        if (res.size() == n) {
+            int[] ans = new int[n];
+            for (int i = 0; i < n; i++){
+                ans[i] = res.get(i);
+            }
+            return ans;
+        }
+        else return new int[]{};
+    }
+}

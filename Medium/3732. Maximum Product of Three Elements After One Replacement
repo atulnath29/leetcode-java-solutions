@@ -1,0 +1,16 @@
+class Solution {
+    public long maxProduct(int[] nums) {
+        long first = 0;
+        long second = 0;
+        for (int num: nums) {
+            long curr = Math.abs((long)num);
+            if (curr > first) {
+                second = first;
+                first = curr;
+            } else if (curr > second) {
+                second = curr;
+            }
+        }
+        return first * second * 100000;
+    }
+}

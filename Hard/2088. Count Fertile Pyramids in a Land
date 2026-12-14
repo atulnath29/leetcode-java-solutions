@@ -1,0 +1,44 @@
+class Solution {
+    public int countPyramids(int[][] grid) {
+        int[][] ones = new int[grid.length][grid[0].length];
+        for (int i = 0 ; i < grid.length; i++) {
+            updateOnes(ones[i], grid[i]);
+        }
+        int total = 0;
+        for (int j = 0; j < ones[0].length; j++) {
+            for (int i = 0; i < ones.length; i++) {
+                if (ones[i][j] < 1) {
+                    continue;
+                }
+                int h = 1;
+                while (i+h < ones.length && ones[i+h][j] >= 1+h) {
+                    h++;
+                }
+                total += h-1;
+                h = 1;
+                while (i-h >= 0 && ones[i-h][j] >= 1+h) {
+                    h++;
+                }
+                total += h-1;
+            }
+        }
+        return total;
+    }
+
+    void updateOnes(int[] ones, int[] grid) {
+        int lastZero = -1;
+        for (int i = 0; i < grid.length; i++) {
+            if (grid[i] == 0) {
+                updateOnesBetweenZero(ones, lastZero, i);
+                lastZero = i;
+            }
+        }
+        updateOnesBetweenZero(ones, lastZero, grid.length);
+    }
+
+    void updateOnesBetweenZero(int[] ones, int prevZero, int thisZero) {
+        for (int j = prevZero+1; j < thisZero; j++) {
+            ones[j] = Math.min(j-prevZero, thisZero-j);
+        }
+    }
+}

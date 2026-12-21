@@ -8,7 +8,7 @@ This repository contains my **daily LeetCode problem solutions in Java**, upload
 
 ---
 ## 📊 Daily-Challenge
-| Streaks DAY :- 355 |
+| Streaks DAY :- 356 |
 
 
 ---
@@ -19,7 +19,7 @@ This repository contains my **daily LeetCode problem solutions in Java**, upload
 | ---------- | ------- |
 | Easy       | 89      |
 | Medium     | 193     |
-| Hard       | 73      |
+| Hard       | 74      |
 
 
 

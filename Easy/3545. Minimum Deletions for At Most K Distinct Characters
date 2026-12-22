@@ -1,0 +1,16 @@
+class Solution {
+    public int minDeletion(String s, int k) {
+        int[] abc = new int[26];
+        for (char ch : s.toCharArray()) {
+            abc[ch - 'a']++;
+        }
+        Arrays.sort(abc);
+        int i = 25 - k;
+        int cnt = 0;
+        while (abc[i] > 0) {
+            cnt += abc[i];
+            i--;
+        }
+        return cnt;
+    }
+}

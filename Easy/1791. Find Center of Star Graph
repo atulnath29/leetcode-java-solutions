@@ -1,0 +1,15 @@
+class Solution {
+    public int findCenter(int[][] edges) {
+        Map<Integer, Integer> degree = new HashMap<>();
+        for (int[] edge : edges) {
+            degree.merge(edge[0], 1, Integer::sum);
+            degree.merge(edge[1], 1, Integer::sum);
+        }
+        for (var entry : degree.entrySet()) {
+            if (entry.getValue() == edges.length) {
+                return entry.getKey();
+            }
+        }
+        return -1;
+    }
+}
